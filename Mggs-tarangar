@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGGS Naveen Taranagar - Official Portal</title>
+    <meta name="description" content="Official portal of Mahatma Gandhi Government School (Naveen) Taranagar, Churu. NIC Code: 215180. Online Admission Open.">
+    <meta name="author" content="Rehan">
+
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --panel-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #002855, #004080);
+            --top-bar-bg: #001a33;
+            --border-color: #f0f0f0;
+            --input-bg: #fff;
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --panel-bg: #1e1e1e;
+            --header-bg: linear-gradient(135deg, #0a192f, #112240);
+            --top-bar-bg: #0a0a0a;
+            --border-color: #333;
+            --input-bg: #2a2a2a;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+        body { background-color: var(--bg-color); color: var(--text-color); }
+
+        .top-bar {
+            background-color: var(--top-bar-bg); color: #ffcc00; padding: 8px 15px; font-size: 12px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;
+        }
+        .top-btns { display: flex; gap: 5px; }
+        .utility-btn {
+            background: #ffb800; color: #001a33; border: none; padding: 3px 8px;
+            border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;
+        }
+
+        .header {
+            background: var(--header-bg); color: white; padding: 20px 15px; text-align: center; border-bottom: 5px solid #ffb800;
+        }
+        .school-logo-mock {
+            width: 75px; height: 75px; background: radial-gradient(circle, #ffcc00, #ff9900);
+            border-radius: 50%; margin: 0 auto 10px auto; display: flex; align-items: center;
+            justify-content: center; font-size: 32px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); border: 3px solid #ffffff;
+        }
+        .header h1 { font-size: 22px; text-transform: uppercase; font-weight: 700; }
+        .header .sub-title { font-size: 14px; color: #ffde59; margin-top: 4px; font-weight: 600; }
+        .header .nic-tag { font-size: 11px; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 6px; color: #e1e1e1; }
+
+        .ticker-container { background-color: #cc0000; color: white; display: flex; align-items: center; padding: 8px 12px; font-size: 13px; font-weight: bold; }
+        .ticker-label { background: #990000; padding: 3px 6px; border-radius: 4px; margin-right: 8px; font-size: 11px; text-transform: uppercase; }
+
+        .container { max-width: 900px; margin: 15px auto; padding: 0 10px; }
+
+        .panel {
+            background: var(--panel-bg); border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            padding: 15px; margin-bottom: 15px; border-top: 4px solid #002855;
+        }
+        .panel h2 { font-size: 16px; color: #ffb800; margin-bottom: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; }
+
+        .search-box { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; background: var(--input-bg); color: var(--text-color); }
+
+        .admin-box { background: var(--panel-bg); border: 2px dashed #ffb800; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .admin-box h3 { font-size: 14px; color: #ffb800; margin-bottom: 8px; }
+        .admin-box input, .admin-box textarea { width: 100%; padding: 9px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: var(--input-bg); color: var(--text-color); }
+        .admin-box button { background-color: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; }
+
+        .notice-item { background: rgba(255, 184, 0, 0.08); border-left: 4px solid #ffb800; padding: 10px; margin-bottom: 8px; border-radius: 4px; }
+        .notice-title { font-size: 14px; font-weight: bold; color: #ffb800; }
+        .notice-desc { font-size: 13px; color: var(--text-color); margin-top: 3px; }
+        .notice-date { font-size: 10px; color: #888; margin-top: 5px; display: block; }
+
+        .facilities-grid { display: flex; gap: 8px; margin-bottom: 15px; }
+        .facility-box { background: var(--panel-bg); flex: 1; padding: 10px; text-align: center; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.06); color: var(--text-color); font-weight: bold; font-size: 12px; border-bottom: 3px solid #002855; }
+
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+        .class-btn { background-color: #002855; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .class-btn:active { background-color: #ffb800; color: #001a33; }
+
+        .download-box { background: linear-gradient(135deg, #28a745, #218838); color: white; padding: 14px; border-radius: 8px; text-align: center; margin-bottom: 15px; }
+        .download-btn { display: inline-block; background-color: white; color: #28a745; padding: 8px 16px; border-radius: 4px; font-weight: bold; text-decoration: none; margin-top: 6px; font-size: 13px; }
+
+        .form-group { margin-bottom: 8px; }
+        .form-group label { font-size: 12px; font-weight: bold; display: block; margin-bottom: 3px; }
+        .form-box input, .form-box select, .form-box textarea { width: 100%; padding: 9px; margin-bottom: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: var(--input-bg); color: var(--text-color); }
+        .form-box button { background-color: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; margin-top: 5px; }
+
+        #successModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content { background: var(--panel-bg); padding: 20px; border-radius: 8px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .modal-content h3 { color: #28a745; margin-bottom: 10px; }
+        .modal-content p { font-size: 13px; margin-bottom: 15px; color: var(--text-color); }
+        .modal-content button { background: #002855; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+        .footer { background-color: var(--top-bar-bg); color: white; text-align: center; padding: 20px 15px; margin-top: 25px; font-size: 12px; line-height: 1.5; }
+        .footer-contacts { color: #ffcc00; margin: 6px 0; font-size: 13px; }
+        .footer-contacts a { color: #ffcc00; text-decoration: underline; }
+        .developer-tag { color: #ffcc00; font-weight: bold; font-size: 14px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span id="txtTopBar">🏫 MGGS Taranagar | NIC: 215180</span>
+        <div class="top-btns">
+            <button class="utility-btn" onclick="toggleLanguage()">🌐 <span id="langText">हिंदी</span></button>
+            <button class="utility-btn" onclick="toggleDarkMode()">🌙 Theme</button>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="school-logo-mock">🏫</div>
+        <h1>MGGS Naveen Taranagar</h1>
+        <div class="sub-title" id="txtSubTitle">An English Medium Smart Gurukul</div>
+        <div class="nic-tag">Churu, Rajasthan • Multi-Language Cloud Portal</div>
+    </header>
+
+    <div class="ticker-container">
+        <span class="ticker-label">LIVE</span>
+        <marquee behavior="scroll" direction="left" id="txtTicker">
+            🔥 Admissions Open for Session 2026-27 | Principal: Dr. Ashok Jangir | Helpline: 9636973159 | Fill Online Admission Form Below!
+        </marquee>
+    </div>
+
+    <div class="container">
+
+        <input type="text" id="searchBar" class="search-box" placeholder="🔍 Search notices, classes, or updates instantly..." onkeyup="searchNotices()">
+
+        <div class="admin-box">
+            <h3 id="txtAdminTitle">⚡ Cloud Webmaster Control Panel (Admin Live Sync)</h3>
+            <input type="text" id="noticeTitle" placeholder="Notice Title (e.g., Admission Guidelines Live)">
+            <textarea id="noticeDesc" rows="2" placeholder="Write full details or updates here..."></textarea>
+            <button onclick="publishNotice()" id="txtPublishBtn">Publish to Cloud Notice Board 🚀</button>
+        </div>
+
+        <div class="panel">
+            <h2 id="txtNoticeHead">📢 Official Cloud Notice Board</h2>
+            <div id="noticeContainer">
+                <div class="notice-item">
+                    <div class="notice-title" id="txtNotice1Title">Online Admission Portal Active</div>
+                    <div class="notice-desc" id="txtNotice1Desc">Students can now submit admission forms directly via digital portal with instant confirmation slip.</div>
+                    <span class="notice-date">Status: Live & Verified</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="facilities-grid">
+            <div class="facility-box" id="txtFac1">🖥️ Smart Board</div>
+            <div class="facility-box" id="txtFac2">👨‍🏫 Expert Staff</div>
+            <div class="facility-box" id="txtFac3">🏃‍♂️ Activities</div>
+        </div>
+
+        <div class="download-box">
+            <h3 id="txtStudyHead">📦 Official Study Material & Question Bank Hub</h3>
+            <p style="font-size: 12px; margin-top: 3px;" id="txtStudyDesc">Access high-resolution notes and syllabus bundles instantly.</p>
+            <a href="#" target="_blank" class="download-btn" id="txtStudyBtn">📥 Download Study Material</a>
+        </div>
+
+        <div class="panel">
+            <h2 id="txtClassHead">📚 Select Class (1 to 12) - Cloud Results & Syllabus</h2>
+            <p style="font-size: 12px; color: #888; margin-bottom: 8px;" id="txtClassSub">Tap your class to access cloud records:</p>
+            
+            <div class="btn-grid">
+                <button class="class-btn" onclick="openClass('Class 1')">Class 1</button>
+                <button class="class-btn" onclick="openClass('Class 2')">Class 2</button>
+                <button class="class-btn" onclick="openClass('Class 3')">Class 3</button>
+                <button class="class-btn" onclick="openClass('Class 4')">Class 4</button>
+                <button class="class-btn" onclick="openClass('Class 5')">Class 5</button>
+                <button class="class-btn" onclick="openClass('Class 6')">Class 6</button>
+                <button class="class-btn" onclick="openClass('Class 7')">Class 7</button>
+                <button class="class-btn" onclick="openClass('Class 8')">Class 8</button>
+                <button class="class-btn" onclick="openClass('Class 9')">Class 9</button>
+                <button class="class-btn" onclick="openClass('Class 10')">Class 10</button>
+                <button class="class-btn" onclick="openClass('Class 11')">Class 11</button>
+                <button class="class-btn" onclick="openClass('Class 12')">Class 12</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 id="txtAdmHead">📝 Online Admission Application Form (2026-27)</h2>
+            <p style="font-size: 12px; color: #888; margin-bottom: 10px;" id="txtAdmSub">Fill out this form to apply for admission without visiting the school:</p>
+            
+            <div class="form-box">
+                <div class="form-group">
+                    <label id="txtLblName">Student Full Name:</label>
+                    <input type="text" id="admName" placeholder="Enter student's full name">
+                </div>
+                <div class="form-group">
+                    <label id="txtLblFather">Father's Name:</label>
+                    <input type="text" id="admFather" placeholder="Enter father's name">
+                </div>
+                <div class="form-group">
+                    <label id="txtLblClass">Seeking Admission for Class:</label>
+                    <select id="admClass">
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 12">Class 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="txtLblPhone">Contact Mobile Number:</label>
+                    <input type="text" id="admPhone" placeholder="Enter 10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label id="txtLblAddress">Residential Address:</label>
+                    <textarea id="admAddress" rows="2" placeholder="Enter your full address in Taranagar"></textarea>
+                </div>
+                <button onclick="submitAdmissionForm()" id="txtAdmBtn">Submit Admission Application 🚀</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 id="txtPrincipalHead">Principal's Desk</h2>
+            <p style="font-size: 13px; line-height: 1.4;" id="txtPrincipalDesc">"Welcome to our cloud-powered digital transition. We are dedicated to providing world-class smart learning and total transparency for every student."</p>
+            <h4 style="margin-top: 8px; color: #ffb800; font-size: 14px;">- Dr. Ashok Jangir (Principal)</h4>
+        </div>
+
+    </div>
+
+    <div id="successModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">🎉 Success!</h3>
+            <p id="modalMsg">Your admission application has been recorded successfully in the cloud database.</p>
+            <button onclick="closeModal()" id="modalBtn">OK / Print Receipt</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>Mahatma Gandhi Government School (Naveen) Taranagar, Churu</strong></p>
+        <div class="footer-contacts">
+            📞 Mobile: <a href="tel:9636973159">9636973159</a> | ☎️ Office: <a href="tel:01561294088">01561-294088</a><br>
+            📧 Email: <a href="mailto:mggstaranagar@gmail.com">mggstaranagar@gmail.com</a> | 🆔 NIC Code: 215180
+        </div>
+        <hr style="border: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+        <p>© 2026 MGGS Taranagar. All Rights Reserved.</p>
+        <p class="developer-tag">Designed & Developed by Rehan (Lead Tech Founder)</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+        const langData = {
+            en: {
+                topBar: "🏫 MGGS Taranagar | NIC: 215180",
+                subTitle: "An English Medium Smart Gurukul",
+                ticker: "🔥 Admissions Open for Session 2026-27 | Principal: Dr. Ashok Jangir | Helpline: 9636973159 | Fill Online Admission Form Below!",
+                adminTitle: "⚡ Cloud Webmaster Control Panel (Admin Live Sync)",
+                publishBtn: "Publish to Cloud Notice Board 🚀",
+                noticeHead: "📢 Official Cloud Notice Board",
+                n1Title: "Online Admission Portal Active",
+                n1Desc: "Students can now submit admission forms directly via digital portal with instant confirmation slip.",
+                fac1: "🖥️ Smart Board", fac2: "👨‍🏫 Expert Staff", fac3: "🏃‍♂️ Activities",
+                studyHead: "📦 Official Study Material & Question Bank Hub",
+                studyDesc: "Access high-resolution notes and syllabus bundles instantly.",
+                studyBtn: "📥 Download Study Material",
+                classHead: "📚 Select Class (1 to 12) - Cloud Results & Syllabus",
+                classSub: "Tap your class to access cloud records:",
+                admHead: "📝 Online Admission Application Form (2026-27)",
+                admSub: "Fill out this form to apply for admission without visiting the school:",
+                lblName: "Student Full Name:",
+                lblFather: "Father's Name:",
+                lblClass: "Seeking Admission for Class:",
+                lblPhone: "Contact Mobile Number:",
+                lblAddress: "Residential Address:",
+                admBtn: "Submit Admission Application 🚀",
+                principalHead: "Principal's Desk",
+                principalDesc: "\"Welcome to our cloud-powered digital transition. We are dedicated to providing world-class smart learning and total transparency for every student.\""
+            },
+            hi: {
+                topBar: "🏫 म.गां.रा.उ.मा.वि. नवीन तारानगर | एनआईसी कोड: 215180",
+                subTitle: "एक इंग्लिश मीडियम स्मार्ट गुरुकुल",
+                ticker: "🔥 सत्र 2026-27 के लिए प्रवेश शुरू | प्रधानाचार्य: डॉ. अशोक जांगिड़ | हेल्पलाइन: 9636973159 | नीचे ऑनलाइन प्रवेश फॉर्म भरें!",
+                adminTitle: "⚡ क्लाउड एडमिन कंट्रोल पैनल (लाइव सिंक)",
+                publishBtn: "नोटिस बोर्ड पर प्रकाशित करें 🚀",
+                noticeHead: "📢 आधिकारिक क्लाउड नोटिस बोर्ड",
+                n1Title: "ऑनलाइन एडमिशन पोर्टल सक्रिय",
+                n1Desc: "छात्र अब डिजिटल पोर्टल के माध्यम से तुरंत कन्फर्मेशन रसीद के साथ सीधे एडमिशन फॉर्म जमा कर सकते हैं।",
+                fac1: "🖥️ स्मार्ट बोर्ड", fac2: "👨‍🏫 श्रेष्ठ स्टाफ", fac3: "🏃‍♂️ गतिविधियाँ",
+                studyHead: "📦 आधिकारिक अध्ययन सामग्री और प्रश्न बैंक",
+                studyDesc: "उच्च-रिज़ॉल्यूशन नोट्स और सिलेबस बंडल तुरंत प्राप्त करें।",
+                studyBtn: "📥 अध्ययन सामग्री डाउनलोड करें",
+                classHead: "📚 कक्षा चुनें (1 से 12) - क्लाउड परिणाम और सिलेबस",
+                classSub: "क्लाउड रिकॉर्ड देखने के लिए अपनी कक्षा पर टैप करें:",
+                admHead: "📝 ऑनलाइन प्रवेश आवेदन फॉर्म (2026-27)",
+                admSub: "स्कूल आए बिना प्रवेश के लिए आवेदन करने हेतु यह फॉर्म भरें:",
+                lblName: "विद्यार्थी का पूरा नाम:",
+                lblFather: "पिता का नाम:",
+                lblClass: "किस कक्षा में प्रवेश चाहिए:",
+                lblPhone: "मोबाइल नंबर:",
+                lblAddress: "आवासीय पता:",
+                admBtn: "प्रवेश आवेदन जमा करें 🚀",
+                principalHead: "प्रधानाचार्य कक्ष",
+                principalDesc: "\"हमारे क्लाउड-संचालित डिजिटल पोर्टल में आपका स्वागत है। हम प्रत्येक छात्र को विश्व स्तरीय स्मार्ट शिक्षा और पारदर्शिता प्रदान करने के लिए प्रतिबद्ध हैं।\""
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            document.getElementById("langText").innerText = currentLang === 'en' ? 'हिंदी' : 'English';
+            let t = langData[currentLang];
+            document.getElementById("txtTopBar").innerText = t.topBar;
+            document.getElementById("txtSubTitle").innerText = t.subTitle;
+            document.getElementById("txtTicker").innerText = t.ticker;
+            document.getElementById("txtAdminTitle").innerText = t.adminTitle;
+            document.getElementB
