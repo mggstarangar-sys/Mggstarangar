@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGGS नवीन तारानगर - आधिकारिक वेबसाइट</title>
+    <meta name="description" content="महात्मा गांधी सरकारी स्कूल नवीन तारानगर, चुरू - RBSE अनुमोदित स्कूल।">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span>📞 9636973159 | 📧 mggstaranagar@gmail.com | NIC: 215180</span>
+        <div class="top-btns">
+            <button class="utility-btn" onclick="toggleLanguage()">🌐 हिंदी</button>
+            <button class="utility-btn" onclick="toggleDarkMode()">🌙 Theme</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏫 MGGS</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="scrollTo('home')">होम</a></li>
+                <li><a href="#about" onclick="scrollTo('about')">विद्यालय के बारे में</a></li>
+                <li><a href="#academics" onclick="scrollTo('academics')">शिक्षा</a></li>
+                <li><a href="#admissions" onclick="scrollTo('admissions')">प्रवेश</a></li>
+                <li><a href="#contact" onclick="scrollTo('contact')">संपर्क</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="school-logo">🏫</div>
+            <h1>महात्मा गांधी सरकारी स्कूल</h1>
+            <h2>नवीन तारानगर, चुरू</h2>
+            <p class="tagline">"गुणवत्तापूर्ण शिक्षा, उज्ज्वल भविष्य"</p>
+            <button class="cta-btn" onclick="scrollTo('admissions')">अभी आवेदन करें 🚀</button>
+        </div>
+    </section>
+
+    <!-- Ticker/News -->
+    <div class="ticker-container">
+        <span class="ticker-label">🔥 सूचना</span>
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            सत्र 2026-27 के लिए प्रवेश खुले हैं | प्रधानाचार्य: डॉ. अशोक जांगिड़ | आनलाइन आवेदन करें
+        </marquee>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>विद्यालय के बारे में</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🎓 शैक्षणिक उत्कृष्टता</h3>
+                    <p>RBSE से मान्यता प्राप्त विद्यालय जहाँ शिक्षा का उच्च मानदंड बनाए रखा जाता है।</p>
+                </div>
+                <div class="about-card">
+                    <h3>🏆 उपलब्धियाँ</h3>
+                    <p>छात्रों के उत्कृष्ट परिणाम और विभिन्न राष्ट्रीय प्रतियोगिताओं में सफलता।</p>
+                </div>
+                <div class="about-card">
+                    <h3>💻 आधुनिक सुविधाएँ</h3>
+                    <p>स्मार्ट क्लास, डिजिटल लाइब्रेरी, खेल कूद की सुविधाएँ और प्रयोगशालाएँ।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section class="facilities">
+        <div class="container">
+            <h2>विद्यालय की सुविधाएँ</h2>
+            <div class="facilities-grid">
+                <div class="facility-box">🖥️<br>स्मार्ट क्लास</div>
+                <div class="facility-box">📚<br>डिजिटल पुस्तकालय</div>
+                <div class="facility-box">🧪<br>विज्ञान प्रयोगशाला</div>
+                <div class="facility-box">🏃<br>खेल कूद</div>
+                <div class="facility-box">🎨<br>कला कक्ष</div>
+                <div class="facility-box">💻<br>कंप्यूटर लैब</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics -->
+    <section class="academics" id="academics">
+        <div class="container">
+            <h2>कक्षा और पाठ्यक्रम</h2>
+            <div class="classes-grid">
+                <div class="class-card">कक्षा 1-5<br>प्राथमिक</div>
+                <div class="class-card">कक्षा 6-8<br>माध्यमिक</div>
+                <div class="class-card">कक्षा 9-10<br>उच्च माध्यमिक</div>
+                <div class="class-card">कक्षा 11-12<br>वरिष्ठ माध्यमिक</div>
+            </div>
+            <div class="curriculum-info">
+                <h3>📖 पाठ्यक्रम: RBSE (राजस्थान बोर्ड)</h3>
+                <p>विज्ञान, गणित, हिंदी, अंग्रेजी, सामाजिक विज्ञान और अन्य विषय।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff -->
+    <section class="staff">
+        <div class="container">
+            <h2>शिक्षकों की टीम</h2>
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <div class="staff-avatar">👨‍💼</div>
+                    <h4>डॉ. अशोक जांगिड़</h4>
+                    <p>प्रधानाचार्य</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">👩‍🏫</div>
+                    <h4>सुश्री प्रिया शर्मा</h4>
+                    <p>विज्ञान शिक्षक</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">👨‍🏫</div>
+                    <h4>श्री राज कुमार</h4>
+                    <p>गणित शिक्षक</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">👩‍🏫</div>
+                    <h4>सुश्री अंजना सिंह</h4>
+                    <p>अंग्रेजी शिक्षक</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events -->
+    <section class="news">
+        <div class="container">
+            <h2>समाचार और कार्यक्रम</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">15 Aug</div>
+                    <h4>स्वतंत्रता दिवस समारोह</h4>
+                    <p>राष्ट्रगान, सांस्कृतिक कार्यक्रम और पुरस्कार वितरण।</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">25 Dec</div>
+                    <h4>वार्षिकोत्सव</h4>
+                    <p>छात्रों की प्रतिभा का प्रदर्शन और खेल प्रतियोगिता।</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">31 Mar</div>
+                    <h4>वसंत पंचमी</h4>
+                    <p>पारंपरिक कार्यक्रम और सांस्कृतिक गतिविधियाँ।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions -->
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <h2>📝 आनलाइन प्रवेश आवेदन</h2>
+            <div class="admission-form">
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label>विद्यार्थी का पूरा नाम *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>पिता का नाम *</label>
+                        <input type="text" id="fatherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>माता का नाम *</label>
+                        <input type="text" id="motherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>जन्मतिथि *</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>किस कक्षा में प्रवेश चाहिए? *</label>
+                        <select id="admClass" required>
+                            <option value="">-- चुनें --</option>
+                            <option value="Class 1">कक्षा 1</option>
+                            <option value="Class 2">कक्षा 2</option>
+                            <option value="Class 3">कक्षा 3</option>
+                            <option value="Class 4">कक्षा 4</option>
+                            <option value="Class 5">कक्षा 5</option>
+                            <option value="Class 6">कक्षा 6</option>
+                            <option value="Class 7">कक्षा 7</option>
+                            <option value="Class 8">कक्षा 8</option>
+                            <option value="Class 9">कक्षा 9</option>
+                            <option value="Class 10">कक्षा 10</option>
+                            <option value="Class 11">कक्षा 11</option>
+                            <option value="Class 12">कक्षा 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाइल नंबर *</label>
+                        <input type="tel" id="phone" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ईमेल पता *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>पूरा पता *</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">आवेदन सबमिट करें 🚀</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>संपर्क करें</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📞 फोन</h3>
+                    <p><a href="tel:9636973159">9636973159</a></p>
+                    <p><a href="tel:01561294088">01561-294088</a></p>
+                </div>
+                <div class="contact-card">
+                    <h3>📧 ईमेल</h3>
+                    <p><a href="mailto:mggstaranagar@gmail.com">mggstaranagar@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <h3>📍 पता</h3>
+                    <p>नवीन तारानगर, चुरू<br>राजस्थान, भारत<br>NIC Code: 215180</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>विद्यालय</h4>
+                    <p>MGGS नवीन तारानगर एक RBSE अनुमोदित सरकारी विद्यालय है।</p>
+                </div>
+                <div class="footer-section">
+                    <h4>महत्वपूर्ण लिंक</h4>
+                    <ul>
+                        <li><a href="#about">विद्यालय के बारे में</a></li>
+                        <li><a href="#academics">शिक्षा</a></li>
+                        <li><a href="#admissions">प्रवेश</a></li>
+                        <li><a href="#contact">संपर्क</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>हमसे जुड़ें</h4>
+                    <p>📞 9636973159</p>
+                    <p>📧 mggstaranagar@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MGGS नवीन तारानगर। सर्वाधिकार सुरक्षित।</p>
+                <p>Designed & Developed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>✅ सफल!</h2>
+            <p>आपका आवेदन सफलतापूर्वक सबमिट हो गया है।</p>
+            <p>हमारी टीम आपसे जल्द ही संपर्क करेगी।</p>
+            <button onclick="closeModal()" class="modal-btn">ठीक है</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
